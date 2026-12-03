@@ -2158,48 +2158,40 @@ const resultadoCotizaciones =
 
 
 /*
- * Para ventas usamos la fecha y hora real
- * del momento en que se registró el egreso.
+ * Priorizar la fecha elegida al cargar el egreso.
+ * creadoEn queda como respaldo para registros antiguos
+ * que no tengan una fecha seleccionada.
  */
 
-if (
-    datos.creadoEn &&
-    typeof datos.creadoEn.toDate ===
-    "function"
-) {
+if (datos.fecha) {
 
-    fecha =
-        datos.creadoEn.toDate();
+    const fechaTexto = String(datos.fecha);
+
+    if (/^\\d{4}-\\d{2}-\\d{2}$/.test(fechaTexto)) {
+
+        const [anio, mes, dia] = fechaTexto.split("-").map(Number);
+
+        fecha = new Date(anio, mes - 1, dia);
+
+    } else {
+
+        const fechaConvertida = new Date(datos.fecha);
+
+        if (!isNaN(fechaConvertida.getTime())) {
+            fecha = fechaConvertida;
+        }
+
+    }
 
 }
 
-
-/*
- * Si una venta antigua no tiene creadoEn,
- * usamos la fecha guardada como respaldo.
- */
-
 if (
     !fecha &&
-    datos.fecha
+    datos.creadoEn &&
+    typeof datos.creadoEn.toDate === "function"
 ) {
 
-    const fechaConvertida =
-        new Date(
-            `${datos.fecha}T00:00:00`
-        );
-
-
-    if (
-        !isNaN(
-            fechaConvertida.getTime()
-        )
-    ) {
-
-        fecha =
-            fechaConvertida;
-
-    }
+    fecha = datos.creadoEn.toDate();
 
 }
 
