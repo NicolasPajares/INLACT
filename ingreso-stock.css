@@ -353,3 +353,5 @@ MOBILE
     outline: 2px solid #2684c7;
     outline-offset: 2px;
 }
+
+.articulo-ingreso{padding:18px;margin:18px 0;background:#f8fafc;border:1px solid #dbe3ec;border-radius:12px}.articulo-ingreso h3{color:#1f4e8c;margin:8px 0 18px;font-size:20px}.articulo-ingreso hr{border:0;border-top:1px solid #dbe3ec;margin:8px 0 18px}.listaProductos{width:100%;margin-top:-12px;margin-bottom:18px;background:#fff;border:1px solid #d1d5db;border-radius:10px;overflow:hidden;box-shadow:0 6px 15px rgba(0,0,0,.08)}.listaProductos div{padding:12px 15px;cursor:pointer;border-bottom:1px solid #edf0f3}.listaProductos div:hover{background:#f3f7fb;color:#1f4e8c}#btnAgregarArticulo{width:100%;display:block;padding:14px 20px;margin:10px 0 25px;background:#fff;color:#1f4e8c;border:2px dashed #3b82f6;border-radius:12px;font-size:16px;font-weight:700;cursor:pointer}.btn-eliminar-articulo{width:100%;padding:11px 15px;margin:5px 0 12px;background:#fff;color:#b42318;border:1px solid #d92d20;border-radius:10px;font-weight:600;cursor:pointer}
