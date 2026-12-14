@@ -55,6 +55,14 @@ async function cargarClientes() {
       return;
     }
 
+    // Orden alfabético por nombre, respetando las reglas del español.
+    clientes.sort((a, b) =>
+      (a.nombre || "").localeCompare(b.nombre || "", "es", {
+        sensitivity: "base",
+        numeric: true
+      })
+    );
+
     filtrarClientes();
   } catch (error) {
     console.error("Error cargando clientes:", error);
