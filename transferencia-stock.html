@@ -1,232 +1,48 @@
 <!DOCTYPE html>
 <html lang="es">
-
 <head>
-
     <meta charset="UTF-8">
-
     <title>INLACT - Transferencia de stock</title>
-
-    <meta
-        name="description"
-        content="INLACT - Transferencia de stock"
-    >
-
-    <meta
-        name="viewport"
-        content="width=device-width, initial-scale=1.0"
-    >
-
-    <!-- CSS principal -->
-    <link
-        rel="stylesheet"
-        href="index.css"
-    >
-
-    <!-- CSS stock -->
-    <link
-        rel="stylesheet"
-        href="stock.css"
-    >
-    <!-- CSS transferncia -->
-    <link
-        rel="stylesheet"
-        href="transferencia-stock.css"
-    >
-
-<link rel="icon" href="https://www.inlact.com/favicon.ico?v=2" type="image/x-icon">
+    <meta name="description" content="INLACT - Transferencia de stock">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <link rel="stylesheet" href="index.css">
+    <link rel="stylesheet" href="stock.css">
+    <link rel="stylesheet" href="transferencia-stock.css">
+    <link rel="icon" href="https://www.inlact.com/favicon.ico?v=2" type="image/x-icon">
 </head>
-
-
-
-
+<body style="visibility:hidden;">
 <header class="header-inlact">
-    <figure>
-        <a href="index.html" aria-label="Volver al inicio">
-            <img src="img/logo.jpg" alt="INLACT">
-        </a>
-    </figure>
-
+    <figure><a href="index.html" aria-label="Volver al inicio"><img src="img/logo.jpg" alt="INLACT"></a></figure>
     <div class="menu-usuario">
-        <button
-            type="button"
-            id="btnMenuUsuario"
-            aria-expanded="false"
-            aria-controls="opcionesUsuario"
-        >
-            <span id="nombreUsuario">NICOLÁS PAJARES</span>
-            <span class="flecha-usuario">▾</span>
+        <button type="button" id="btnMenuUsuario" aria-expanded="false" aria-controls="opcionesUsuario">
+            <span id="nombreUsuario">NICOLÁS PAJARES</span><span class="flecha-usuario">▾</span>
         </button>
-
-        <div id="opcionesUsuario" class="opciones-usuario" hidden>
-            <button type="button" id="btnCerrarSesion">
-                ↪ Cerrar sesión
-            </button>
-        </div>
+        <div id="opcionesUsuario" class="opciones-usuario" hidden><button type="button" id="btnCerrarSesion">↪ Cerrar sesión</button></div>
     </div>
 </header>
-
-
-
 <main>
-
-
 <section class="card">
+    <h2>Transferencia de stock</h2>
 
-    <h2>
-        Transferencia de stock
-    </h2>
+    <label for="ubicacionOrigen">Ubicación de origen</label>
+    <select id="ubicacionOrigen"><option value="">Seleccionar ubicación de origen</option></select>
 
+    <label for="ubicacionDestino">Ubicación de destino</label>
+    <select id="ubicacionDestino"><option value="">Seleccionar ubicación de destino</option></select>
 
-    <!-- PRODUCTO -->
+    <div id="articulosTransferencia"></div>
+    <button type="button" id="btnAgregarArticulo" class="btn-agregar-articulo">＋ Agregar otro producto</button>
 
-    <label for="productoBuscador">
-        Producto
-    </label>
+    <label for="observacionGeneral">Observación general (opcional)</label>
+    <textarea id="observacionGeneral" placeholder="Observación para toda la transferencia"></textarea>
 
-    <input
-        type="text"
-        id="productoBuscador"
-        placeholder="Buscar producto..."
-        autocomplete="off"
-    >
-
-    <input
-        type="hidden"
-        id="producto"
-    >
-
-    <div
-        id="listaProductos"
-        class="lista-resultados">
-    </div>
-
-
-    <!-- LOTE -->
-
-    <label for="lote">
-        Lote
-    </label>
-
-    <select id="lote">
-
-        <option value="">
-            Seleccionar lote
-        </option>
-
-    </select>
-
-
-    <!-- ORIGEN -->
-
-    <label for="ubicacionOrigen">
-        Ubicación de origen
-    </label>
-
-    <select id="ubicacionOrigen">
-
-        <option value="">
-            Seleccionar ubicación de origen
-        </option>
-
-    </select>
-
-
-    <!-- DESTINO -->
-
-    <label for="ubicacionDestino">
-        Ubicación de destino
-    </label>
-
-    <select id="ubicacionDestino">
-
-        <option value="">
-            Seleccionar ubicación de destino
-        </option>
-
-    </select>
-
-
-    <!-- DISPONIBLE -->
-
-    <label for="cantidadDisponible">
-        Disponible en origen
-    </label>
-
-    <input
-        type="text"
-        id="cantidadDisponible"
-        readonly
-    >
-
-
-    <!-- CANTIDAD -->
-
-    <label for="cantidad">
-        Cantidad a transferir
-    </label>
-
-    <input
-        type="number"
-        id="cantidad"
-        min="0"
-        step="any"
-        placeholder="Ingresar cantidad"
-    >
-
-
-    <!-- OBSERVACIÓN -->
-
-    <label for="observacion">
-        Observación
-    </label>
-
-    <textarea
-        id="observacion"
-        placeholder="Observación opcional"
-    ></textarea>
-
-
-    <!-- BOTÓN -->
-
-    <button
-        type="button"
-        id="btnTransferir"
-    >
-        🔄 Transferir stock
-    </button>
-
-
-    <button
-        type="button"
-        onclick="window.location.href='stock.html'"
-    >
-        ⬅ Volver a stock
-    </button>
-
-
+    <button type="button" id="btnTransferir">🔄 Transferir stock</button>
+    <button type="button" onclick="window.location.href='stock.html'">⬅ Volver a stock</button>
 </section>
-
-
 </main>
-
-
-<footer>
-
-    <p>
-        © INLACT ·
-        <a href="aviso-legal.html">
-            Aviso Legal
-        </a>
-    </p>
-
-</footer>
-
-
-
+<footer><p>© INLACT · <a href="aviso-legal.html">Aviso Legal</a></p></footer>
 <script type="module">
   import { protegerPagina } from "./proteger.js";
-
   protegerPagina().then(async () => {
      await import("./usuario-menu.js");
      await import("./transferencia-stock.js");
@@ -234,4 +50,3 @@
 </script>
 </body>
 </html>
-
